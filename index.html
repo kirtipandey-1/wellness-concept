@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roots Wellness Studio — Sample Concept</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --sage: #6b8f71;
+      --sage-light: #a8c4ab;
+      --sage-pale: #e8f0e9;
+      --earth: #8b6e52;
+      --cream: #f5f0e8;
+      --ink: #2c2a22;
+      --mid: #7a7568;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Jost', sans-serif; background: var(--cream); color: var(--ink); font-weight: 300; line-height: 1.6; overflow-x: hidden; }
+
+    .demo-bar { background: var(--sage); color: #fff; text-align: center; padding: 0.55rem 1rem; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; }
+
+    nav { background: var(--cream); border-bottom: 1px solid rgba(107,143,113,0.2); display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 3rem; position: sticky; top: 0; z-index: 100; }
+    .nav-brand { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; color: var(--ink); text-decoration: none; letter-spacing: 0.05em; }
+    .nav-brand span { color: var(--sage); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { color: var(--mid); text-decoration: none; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 400; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--sage); }
+    .nav-cta { background: transparent; color: var(--sage); border: 1px solid var(--sage); padding: 0.55rem 1.3rem; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; transition: all 0.2s; font-weight: 500; }
+    .nav-cta:hover { background: var(--sage); color: #fff; }
+
+    /* HERO */
+    .hero { min-height: 90vh; display: grid; grid-template-columns: 1fr 1fr; }
+    .hero-left { background: var(--sage-pale); display: flex; flex-direction: column; justify-content: center; padding: 6rem 4rem; }
+    .hero-tag { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sage); display: block; margin-bottom: 1.5rem; font-weight: 500; }
+    .hero-left h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 5vw, 4.5rem); font-weight: 300; line-height: 1.1; color: var(--ink); margin-bottom: 1.5rem; }
+    .hero-left h1 em { color: var(--sage); }
+    .hero-left p { font-size: 0.95rem; color: var(--mid); line-height: 1.85; max-width: 400px; margin-bottom: 2.5rem; }
+    .btn { display: inline-block; padding: 0.85rem 2rem; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; transition: all 0.2s; }
+    .btn-sage { background: var(--sage); color: #fff; }
+    .btn-sage:hover { background: #5a7d60; }
+    .btn-ghost { border: 1px solid rgba(44,42,34,0.25); color: var(--mid); margin-left: 1rem; }
+    .btn-ghost:hover { border-color: var(--sage); color: var(--sage); }
+    .hero-right { background: var(--sage-light); display: flex; align-items: center; justify-content: center; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(44,42,34,0.3); min-height: 400px; }
+
+    /* SERVICES */
+    .services { padding: 6rem 3rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sage); font-weight: 500; display: block; margin-bottom: 1rem; }
+    h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 300; line-height: 1.15; margin-bottom: 3rem; color: var(--ink); }
+    h2 em { color: var(--sage); }
+    .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+    .svc-card { background: #fff; padding: 2.5rem 1.75rem; border-bottom: 2px solid transparent; transition: border-color 0.3s; }
+    .svc-card:hover { border-color: var(--sage); }
+    .svc-icon { width: 2.5rem; height: 2.5rem; background: var(--sage-pale); border-radius: 50%; margin-bottom: 1.25rem; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+    .svc-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 600; margin-bottom: 0.65rem; color: var(--ink); }
+    .svc-card p { font-size: 0.82rem; color: var(--mid); line-height: 1.75; }
+
+    /* PHILOSOPHY */
+    .philosophy { background: var(--sage); padding: 6rem 3rem; }
+    .phil-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+    .phil-quote { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 300; font-style: italic; color: #fff; line-height: 1.4; }
+    .phil-quote::before { content: '"'; font-size: 5rem; line-height: 0; vertical-align: -2rem; opacity: 0.3; display: block; margin-bottom: 0.5rem; }
+    .phil-content p { color: rgba(255,255,255,0.8); font-size: 0.92rem; line-height: 1.85; margin-bottom: 1.25rem; }
+
+    /* PRACTITIONERS */
+    .practitioners { padding: 6rem 3rem; background: var(--cream); }
+    .prac-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .prac-card { text-align: center; }
+    .prac-photo { height: 240px; background: var(--sage-pale); margin-bottom: 1.25rem; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(44,42,34,0.3); }
+    .prac-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 600; color: var(--ink); margin-bottom: 0.25rem; }
+    .prac-card .title { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage); margin-bottom: 0.65rem; }
+    .prac-card p { font-size: 0.82rem; color: var(--mid); line-height: 1.7; }
+
+    /* BOOKING */
+    .booking { background: var(--ink); padding: 6rem 3rem; text-align: center; }
+    .booking h2 { color: var(--cream); margin-bottom: 1rem; }
+    .booking p { color: rgba(245,240,232,0.6); font-size: 0.95rem; margin-bottom: 2rem; }
+    .btn-cream { background: var(--cream); color: var(--ink); }
+    .btn-cream:hover { background: #fff; }
+
+    footer { background: var(--ink); color: rgba(245,240,232,0.35); padding: 2rem 3rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; letter-spacing: 0.06em; }
+    footer strong { color: rgba(245,240,232,0.65); }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-left { padding: 4rem 1.5rem; }
+      .services { padding: 4rem 1.5rem; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .phil-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .prac-grid { grid-template-columns: 1fr; }
+      .philosophy, .practitioners, .booking { padding: 4rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="demo-bar">Sample website concept · for demonstration only · Stubborn by Design</div>
+
+<nav>
+  <a class="nav-brand" href="#"><span>Roots</span> Wellness Studio</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#practitioners">Our Team</a></li>
+    <li><a href="#philosophy">Philosophy</a></li>
+    <li><a href="#booking">Book</a></li>
+  </ul>
+  <a href="#booking" class="nav-cta">Book a Session</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <span class="hero-tag">Holistic Wellness · Ashburn, Virginia</span>
+    <h1>Heal from<br>the <em>inside out.</em></h1>
+    <p>Integrative wellness for your whole self. We combine ancient practice with modern understanding to help you find balance, restore energy, and feel genuinely well.</p>
+    <div>
+      <a href="#booking" class="btn btn-sage">Book a Session</a>
+      <a href="#services" class="btn btn-ghost">Explore Services</a>
+    </div>
+  </div>
+  <div class="hero-right">Studio / Treatment Room Photo</div>
+</section>
+
+<section class="services" id="services">
+  <div class="container">
+    <span class="section-label">Our Offerings</span>
+    <h2>Every path to wellness<br><em>is different.</em></h2>
+    <div class="services-grid">
+      <div class="svc-card">
+        <div class="svc-icon">🌿</div>
+        <h3>Massage Therapy</h3>
+        <p>Swedish, deep tissue, hot stone, and prenatal. Therapeutic work tailored to your body's needs.</p>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">🪡</div>
+        <h3>Acupuncture</h3>
+        <p>Licensed acupuncturists addressing pain, stress, sleep, and systemic imbalances through traditional technique.</p>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">🧘</div>
+        <h3>Yoga & Movement</h3>
+        <p>Small-group and private sessions for all levels. Vinyasa, restorative, and yin formats available.</p>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">🥗</div>
+        <h3>Nutrition Coaching</h3>
+        <p>One-on-one guidance from a certified nutritionist — meal planning, gut health, and sustainable lifestyle change.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="philosophy" id="philosophy">
+  <div class="container">
+    <div class="phil-grid">
+      <div class="phil-quote">Wellness is not a destination. It is the quality of your attention to the present moment.</div>
+      <div class="phil-content">
+        <p>At Roots, we don't treat symptoms in isolation. We see you as a whole person — your stress, your sleep, your relationships, your history — and we build a plan that reflects that complexity.</p>
+        <p>Every practitioner here is deeply trained, personally committed to their craft, and genuinely curious about your wellbeing. We take time. We listen. We adjust.</p>
+        <a href="#practitioners" class="btn btn-cream">Meet the Team</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="practitioners" id="practitioners">
+  <div class="container">
+    <span class="section-label">Our Practitioners</span>
+    <h2>Real expertise.<br><em>Real care.</em></h2>
+    <div class="prac-grid">
+      <div class="prac-card">
+        <div class="prac-photo">Practitioner Photo</div>
+        <h3>Practitioner Name</h3>
+        <div class="title">Licensed Massage Therapist</div>
+        <p>Specialty and background to go here after signing — 300 characters or so describing their approach and training.</p>
+      </div>
+      <div class="prac-card">
+        <div class="prac-photo">Practitioner Photo</div>
+        <h3>Practitioner Name</h3>
+        <div class="title">Licensed Acupuncturist</div>
+        <p>Specialty and background to go here after signing — 300 characters or so describing their approach and training.</p>
+      </div>
+      <div class="prac-card">
+        <div class="prac-photo">Practitioner Photo</div>
+        <h3>Practitioner Name</h3>
+        <div class="title">Certified Yoga Instructor</div>
+        <p>Specialty and background to go here after signing — 300 characters or so describing their approach and training.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="booking" id="booking">
+  <div class="container">
+    <h2>Ready to begin?</h2>
+    <p>New clients always welcome. First session includes a complimentary intake consultation.</p>
+    <a href="tel:7038592958" class="btn btn-cream">(703) 859-2958 — Let's Talk</a>
+  </div>
+</section>
+
+<footer>
+  <span>© Roots Wellness Studio · Ashburn, Virginia</span>
+  <span>Site built by <strong>Stubborn by Design</strong> · <a href="https://stubbornbydesign.com" style="color:var(--sage-light);text-decoration:none;">stubbornbydesign.com</a></span>
+</footer>
+
+</body>
+</html>
